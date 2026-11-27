@@ -18,6 +18,15 @@ from typing import Any
 from fastapi import WebSocket
 from starlette.websockets import WebSocketState
 
+
+def _safe_json(message: object) -> str:
+    """Serialise for the browser; ASCII-escape so stray surrogates (e.g. a
+    mis-decoded non-ASCII path) can't make the UTF-8 encode fail and drop
+    the whole update."""
+    import json
+
+    return json.dumps(message, ensure_ascii=True, separators=(",", ":"), default=str)
+
 logger = logging.getLogger(__name__)
 
 
@@ -59,7 +68,7 @@ class ConnectionManager:
         for connection in connections:
             try:
                 if connection.client_state == WebSocketState.CONNECTED:
-                    await connection.send_json(message)
+                    await connection.send_text(_safe_json(message))
             except Exception as e:
                 logger.warning("Failed to send to WebSocket (%s): %s", label, e)
                 failed.append(connection)
@@ -109,7 +118,7 @@ class ConnectionManager:
         """Send a message to a specific WebSocket connection."""
         try:
             if websocket.client_state == WebSocketState.CONNECTED:
-                await websocket.send_json(message)
+                await websocket.send_text(_safe_json(message))
         except Exception as e:
             logger.warning("Failed to send personal message: %s", e)
 

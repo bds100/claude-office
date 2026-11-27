@@ -87,6 +87,9 @@ class ApiKeyMiddleware(BaseHTTPMiddleware):
             request.url.path in _NO_AUTH_PATHS
             or request.url.path == f"{settings.API_V1_STR}/openapi.json"
             or request.url.path.startswith("/ws/")
+            # SERVE_STATIC: the dashboard's own HTML/JS/sprites carry no data;
+            # every data endpoint lives under /api/ and stays key-protected.
+            or not request.url.path.startswith("/api/")
         ):
             return await call_next(request)
 
