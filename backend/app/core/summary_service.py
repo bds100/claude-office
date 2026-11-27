@@ -59,6 +59,16 @@ class SummaryService:
         "fix-documentation": ["Doc Brown", "The Scribe", "Note Taker"],
         "markdown-docs-writer": ["The Scribe", "Doc Brown", "Word Wizard"],
         "webgl-shader-expert": ["Pixel Pete", "Shader Sam", "GPU Guru"],
+        # 단골병원 홍보팀 (D:\AI프로젝트\.claude\agents)
+        "channel-strategist": ["전략기획"],
+        "market-analyst": ["시장조사"],
+        "youtube-planner": ["영상기획"],
+        "script-writer": ["대본작가"],
+        "title-thumbnail": ["제목·썸네일"],
+        "sns-repurposer": ["SNS편집"],
+        "medical-ad-reviewer": ["광고검수"],
+        "edit-brief": ["편집지시"],
+        "performance-analyst": ["성과분석"],
     }
     _MAPPED_AGENT_TYPES: frozenset[str] = frozenset(_AGENT_TYPE_NAMES.keys())
 

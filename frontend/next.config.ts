@@ -21,6 +21,8 @@ const nextConfig: NextConfig = {
   // fix, then re-run the floor-view hard-reload repro before flipping to true.
   // Original disable: commit f4fc22b.
   reactStrictMode: false,
+  // Windows: dashboard is opened at 127.0.0.1 (localhost resolves to IPv6 first)
+  allowedDevOrigins: ["127.0.0.1"],
 };
 
 export default nextConfig;

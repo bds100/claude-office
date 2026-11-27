@@ -13,7 +13,7 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Claude Office Visualizer",
+  title: "단골병원 홍보팀 사무실",
   description:
     "Real-time pixel art visualization of Claude Code operations in a virtual office",
 };
